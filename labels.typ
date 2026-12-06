@@ -9,6 +9,15 @@
     supervisor: "Betreuende Person",
     tutor: "Betreuende Person/ Tutor:in",
     date: "Abgabedatum",
+    confidentiality: "Sperrvermerk",
+    // Musterformulierung, Thesis-Handbuch (01.10.2026) 5.6
+    confidentiality-text: company => [Die vorgelegte Abschlussarbeit basiert
+      auf internen, vertraulichen Daten und Informationen des Unternehmens
+      #company. In diese Arbeit dürfen Dritte, mit Ausnahme der Gutachter und
+      befugten Mitglieder des Prüfungsamtes, ohne ausdrückliche Zustimmung des
+      Unternehmens und der verfassenden Person keine Einsicht nehmen. Eine
+      Vervielfältigung und Veröffentlichung der Abschlussarbeit ohne
+      ausdrückliche Genehmigung – auch auszugsweise – ist nicht erlaubt.],
     acknowledgements: "Danksagung",
     abstract: "Abstract",
     outline: "Inhaltsverzeichnis",
@@ -45,6 +54,14 @@
     supervisor: "Supervisor",
     tutor: "Supervisor/ Tutor",
     date: "Submission date",
+    confidentiality: "Confidentiality Notice",
+    // Sample wording, Thesis Handbook (01.10.2026) 5.6
+    confidentiality-text: company => [The thesis submitted is based on
+      internal, confidential data and information from company #company. With
+      the exception of examiners and authorised members of the Exams Office,
+      third parties may not view this work without the express consent of the
+      company and the author. Reproduction and publication of the thesis
+      without express permission---even in excerpts---is not permitted.],
     acknowledgements: "Acknowledgements",
     abstract: "Abstract",
     outline: "Table of Contents",

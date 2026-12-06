@@ -15,7 +15,7 @@ next Typst release (typst/typst#8712).
 ## Usage
 
 > Proper installation is not yet supported. Clone this repository to
-> `~/.local/share/typst/packages/local/iu/0.0.1` for the example usage to work.
+> `~/.local/share/typst/packages/local/iu/0.1.0` for the example usage to work.
 
 Alternatively, clone this repository and customize the template in the
 `template/` directory.
@@ -40,6 +40,11 @@ arguments:
 - `font`: defaults to Arial with Liberation Sans (same metrics) as fallback.
 - `confidentiality`, `acknowledgements`, `abstract`: optional front matter,
   placed before the table of contents in this order.
+  - `confidentiality: (company: "XY")` prints the Sperrvermerk with the
+    sample wording of the Thesis-Handbuch (5.6); pass content for your own
+    text.
+  - `abstract` takes content or an array, e.g. `([German], [English])` for
+    theses, which need both on one page.
 - `abbreviations`: dictionary of abbreviation to meaning, listed
   alphabetically.
 - `bibliography`: The result of a call to the `bibliography` function or `none`.
@@ -61,7 +66,7 @@ function in a show rule. If you want to change an existing project to use this
 template, you can add a show rule like this at the top of your file:
 
 ```typ
-#import "@local/iu:0.0.1": iu-paper, iu-figure
+#import "@local/iu:0.1.0": iu-paper, iu-figure
 
 #show: iu-paper.with(
   title: [Ein Satzsystem zur Entwirrung des wissenschaftlichen Schreibprozesses],

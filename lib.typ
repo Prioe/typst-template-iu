@@ -23,8 +23,12 @@
   // metrics; Typst still warns when Arial itself is missing.
   font: ("Arial", "Liberation Sans"),
   // Optional pages between title page and table of contents, in this order.
+  // `confidentiality`: content, or `(company: "XY")` for the handbook's
+  // sample wording (Thesis-Handbuch 5.6).
   confidentiality: none,
   acknowledgements: none,
+  // Content, or an array such as (german, english) for theses, which need
+  // both on one page.
   abstract: none,
   // Dictionary of abbreviation to meaning; listed alphabetically.
   abbreviations: (:),
@@ -163,10 +167,17 @@
   // iu-requirement: order of the front matter
   if confidentiality != none {
     pagebreak()
-    confidentiality
+    heading(numbering: none, outlined: false, l.confidentiality)
+    if type(confidentiality) == dictionary {
+      (l.confidentiality-text)(confidentiality.company)
+    } else { confidentiality }
   }
   if acknowledgements != none { section(l.acknowledgements, acknowledgements) }
-  if abstract != none { section(l.abstract, abstract) }
+  if abstract != none {
+    section(l.abstract, if type(abstract) == array {
+      abstract.join(v(1.5em))
+    } else { abstract })
+  }
 
   pagebreak(weak: true)
   {

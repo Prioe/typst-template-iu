@@ -1,4 +1,4 @@
-#import "@local/iu:0.0.1": iu-figure, iu-paper
+#import "@local/iu:0.1.0": iu-figure, iu-paper
 
 #show: iu-paper.with(
   title: [Ein Satzsystem zur Entwirrung des wissenschaftlichen
@@ -8,12 +8,20 @@
   doc-type: "Bachelorarbeit",
   program: "B.Sc. Informatik",
   tutor: "Dr. Anna Schmidt",
+  confidentiality: (company: "Beispiel GmbH"),
   acknowledgements: [Ich danke allen, die diese Arbeit unterstützt haben.],
-  abstract: [
-    #lorem(60)
+  abstract: (
+    [
+      #lorem(60)
 
-    *Schlüsselwörter:* Typst, Satzsystem, wissenschaftliches Schreiben
-  ],
+      *Schlüsselwörter:* Typst, Satzsystem, wissenschaftliches Schreiben
+    ],
+    [
+      #lorem(60)
+
+      *Keywords:* Typst, typesetting, academic writing
+    ],
+  ),
   abbreviations: (
     PDF: "Portable Document Format",
     APA: "American Psychological Association",
