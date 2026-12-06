@@ -1,7 +1,16 @@
 # typst-template-iu
 
 This is a Typst template for IU (Internationale Hochschule) academic papers with
-IU-compliant formatting, German language support, and APA bibliography style.
+IU-compliant formatting, German and English labels, and APA bibliography style.
+
+It follows the "Richtlinien für die Gestaltung wissenschaftlicher Arbeiten an
+der IU" (Stand 01.10.2025; English version "Guidelines for Structuring and
+Formatting Academic Papers", Stand 01.04.2026) and the title page template of
+the Thesis-Handbuch (01.10.2026).
+
+Known deviation: with Typst 0.15 the reference list uses a 1.5em hanging indent
+instead of 1.27 cm. The template already sets 1.27 cm; it takes effect with the
+next Typst release (typst/typst#8712).
 
 ## Usage
 
@@ -18,16 +27,34 @@ arguments:
 
 - `title`: The paper's title as content.
 - `author`: The author's name as content.
-- `student-id`: Student ID as content.
-- `program`: Study program (defaults to "Informatik (B.Sc.)").
-- `course`: Course code (defaults to "IWSM01").
-- `tutor`: Tutor name (defaults to "TBD").
-- `date`: Date as datetime (defaults to today).
+- `student-id`: Matriculation number.
+- `program`: Full name of the degree programme, no abbreviations.
+- `course`: Course name; leave `none` for theses (the title page then says
+  "Betreuende Person" instead of "Betreuende Person/ Tutor:in").
+- `tutor`: Supervisor or tutor, with academic title.
+- `doc-type`: Type of assessment, e.g. "Bachelorarbeit" or "Hausarbeit".
+- `university`: Full university name; `auto` uses the guideline wording.
+- `date`: Submission date as datetime (defaults to today).
+- `lang`: `"de"` (default) or `"en"`; sets labels, hyphenation and date format.
 - `logo`: IU logo as image (defaults to image("iu-logo.png")).
+- `font`: defaults to Arial with Liberation Sans (same metrics) as fallback.
+- `confidentiality`, `acknowledgements`, `abstract`: optional front matter,
+  placed before the table of contents in this order.
+- `abbreviations`: dictionary of abbreviation to meaning, listed
+  alphabetically.
 - `bibliography`: The result of a call to the `bibliography` function or `none`.
+- `appendix`: appendices as content, one level-1 heading each; shown as
+  "Anhang A: ..." with a list of appendices when there are two or more.
+- `declaration`: last page after the appendices, e.g. the signed declaration
+  as image.
 
 The function also accepts a single, positional argument for the body of the
 paper.
+
+Use `iu-figure(body, caption: [...], source: [...])` for figures, code listings
+and tables. It puts "Abb. 1"/"Tab. 1" and the caption above and "Quelle: ..." in
+10 pt below. Figures and code listings share one counter; lists of figures and
+tables appear from three entries on.
 
 The template will initialize your package with a sample call to the `iu-paper`
 function in a show rule. If you want to change an existing project to use this
@@ -40,8 +67,8 @@ template, you can add a show rule like this at the top of your file:
   title: [Ein Satzsystem zur Entwirrung des wissenschaftlichen Schreibprozesses],
   author: "Max Mustermann",
   student-id: "123456789",
-  program: "Informatik",
-  course: "INF101",
+  doc-type: "Bachelorarbeit",
+  program: "B.Sc. Informatik",
   tutor: "Dr. Anna Schmidt",
   bibliography: bibliography("refs.bib"),
 )

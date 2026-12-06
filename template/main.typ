@@ -5,10 +5,30 @@
     Schreibprozesses],
   author: "Max Mustermann",
   student-id: "123456789",
-  program: "Informatik",
-  course: "INF101",
+  doc-type: "Bachelorarbeit",
+  program: "B.Sc. Informatik",
   tutor: "Dr. Anna Schmidt",
+  acknowledgements: [Ich danke allen, die diese Arbeit unterstützt haben.],
+  abstract: [
+    #lorem(60)
+
+    *Schlüsselwörter:* Typst, Satzsystem, wissenschaftliches Schreiben
+  ],
+  abbreviations: (
+    PDF: "Portable Document Format",
+    APA: "American Psychological Association",
+    CSL: "Citation Style Language",
+  ),
   bibliography: bibliography("refs.bib"),
+  appendix: [
+    = Fragebogen <app:fragebogen>
+    #lorem(40)
+
+    = Interviewtranskript
+    #lorem(40)
+  ],
+  declaration: [Hier steht die unterschriebene Eidesstattliche Erklärung als
+    Bild.],
 )
 
 = Einleitung
@@ -61,8 +81,8 @@ $ a + b = gamma $ <eq:gamma>
 
 #iu-figure(
   circle(radius: 15pt),
-  caption: [Ein Kreis, der die Sonne darstellt.],
-  source-caption: [Quelle: Eigene Darstellung],
+  caption: [Ein Kreis, der die Sonne darstellt],
+  source: [Eigene Darstellung.],
 ) <fig:sun>
 
 In @fig:sun sehen Sie eine übliche Darstellung der Sonne, die ein Stern ist, der
@@ -87,7 +107,7 @@ sich im Zentrum des Sonnensystems befindet.
   ),
   caption: [Die Planeten des Sonnensystems und ihre durchschnittliche Entfernung
     zur Sonne],
-  source-caption: [Quelle: Eigene Darstellung],
+  source: [Eigene Darstellung in Anlehnung an @netwok2020.],
 ) <tab:planets>
 
 In @tab:planets sehen Sie die Planeten des Sonnensystems und ihre
@@ -103,7 +123,44 @@ berechnet, die wir in @sec:methods vorgestellt haben.
   )
   ```,
   caption: [Zeichnen eines Rechtecks],
-  source-caption: [Quelle: Eigene Darstellung],
+  source: [Eigene Darstellung.],
+) <fig:code>
+
+== Weitere Ergebnisse
+#lorem(60)#footnote[Fußnoten stehen in 10 Pt. im Blocksatz.]
+
+=== Details
+#lorem(80)
+
+#iu-figure(
+  rect(width: 8cm, height: 3cm),
+  caption: [Ein Rechteck],
+  source: [Eigene Darstellung.],
 )
+
+#iu-figure(
+  table(
+    columns: 2,
+    table.header[Größe][Wert],
+    [A], [1],
+    [B], [2],
+  ),
+  caption: [Zweite Tabelle],
+  source: [Eigene Darstellung.],
+)
+
+#iu-figure(
+  table(
+    columns: 2,
+    table.header[Größe][Wert],
+    [C], [3],
+    [D], [4],
+  ),
+  caption: [Dritte Tabelle],
+  source: [Eigene Darstellung.],
+)
+
+Der Code in @fig:code und der Fragebogen in @app:fragebogen ergänzen die
+Ergebnisse.
 
 #lorem(240)
