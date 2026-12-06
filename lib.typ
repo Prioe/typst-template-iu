@@ -1,3 +1,4 @@
+#import "labels.typ": labels
 #import "titlepage.typ": *
 
 // Main IU Paper Template Function
@@ -5,10 +6,18 @@
   title: none,
   author: none,
   student-id: none,
-  program: "Informatik (B.Sc.)",
-  course: "IWSM01",
-  tutor: "TBD",
+  // Full name of the degree programme, no abbreviations.
+  program: none,
+  // Course name; leave `none` for theses.
+  course: none,
+  tutor: none,
+  // Type of assessment, e.g. "Bachelorarbeit" or "Hausarbeit".
+  doc-type: none,
+  // Full name of the university; `auto` uses the guideline wording.
+  university: auto,
   date: datetime.today(),
+  // "de" or "en": labels, hyphenation and date format.
+  lang: "de",
   logo: image("iu-logo.png"),
   // Arial or a comparable sans-serif font. Liberation Sans has Arial's
   // metrics; Typst still warns when Arial itself is missing.
@@ -17,8 +26,9 @@
   bibliography: none,
   body,
 ) = {
+  let l = labels.at(lang)
   set document(title: title, author: author)
-  set text(lang: "de")
+  set text(lang: lang)
 
   let body-size = 11pt // iu-requirement: 11pt
   // iu-requirement: 1.5 line spacing as Word sets it: 1.5 x Arial's line
@@ -80,16 +90,16 @@
   set figure.caption(position: top, separator: h(0.75em))
   show figure.caption: set align(left)
 
-  show figure.where(kind: image): set figure(supplement: [Abb.], gap: leading)
-  show figure.where(kind: raw): set figure(supplement: [Abb.], gap: leading)
+  show figure.where(kind: image): set figure(supplement: l.figure, gap: leading)
+  show figure.where(kind: raw): set figure(supplement: l.figure, gap: leading)
   show figure.where(kind: "iu-figure"): set figure(
-    supplement: [Abb.],
+    supplement: l.figure,
     gap: leading,
   )
-  show figure.where(kind: table): set figure(supplement: [Tab.], gap: leading)
+  show figure.where(kind: table): set figure(supplement: l.table, gap: leading)
 
-  set math.equation(numbering: "1", supplement: [Gl.]) // iu-requirement: Not specified, set to match figures/tables
-  set heading(supplement: [Kap.]) // iu-requirement: Not specified, set to match figures/tables
+  set math.equation(numbering: "1", supplement: l.equation) // iu-requirement: Not specified, set to match figures/tables
+  set heading(supplement: l.heading) // iu-requirement: Not specified, set to match figures/tables
 
   // Default table style
   show table.cell.where(y: 0): strong
@@ -110,7 +120,7 @@
   set outline.entry(fill: repeat([.], gap: 0.25em))
   show outline: set par(justify: false) // iu-requirement: lists left-aligned
 
-  set std.bibliography(title: [Literaturverzeichnis], style: "/apa-iu.csl")
+  set std.bibliography(title: l.bibliography, style: "/apa-iu.csl")
   // iu-requirement: 1.27cm hanging indent. Typst 0.15 ignores this and uses
   // 1.5em; fixed upstream in typst/typst#8712 (after 0.15.1).
   show std.bibliography: set par(hanging-indent: 1.27cm)
@@ -126,15 +136,18 @@
     program: program,
     course: course,
     tutor: tutor,
+    doc-type: doc-type,
+    university: university,
     date: date,
     logo: logo,
+    lang: lang,
   )
 
   pagebreak()
   {
     // iu-requirement: only level 1 bold in the table of contents
     show outline.entry.where(level: 1): set text(weight: "bold")
-    outline(title: [Inhaltsverzeichnis])
+    outline(title: l.outline)
   }
 
   // „Ein Tabellenverzeichnis muss ab drei Tabellen und ein Abbildungsverzeichnis ab drei Abbildungen aufgeführt werden“
@@ -142,14 +155,14 @@
     if query(figure.where(kind: "iu-figure")).len() >= 3 {
       pagebreak()
       outline(
-        title: [#heading(outlined: true)[Abbildungsverzeichnis]],
+        title: [#heading(outlined: true)[#l.figures]],
         target: figure.where(kind: "iu-figure"),
       )
     }
     if query(figure.where(kind: table)).len() >= 3 {
       pagebreak()
       outline(
-        title: [#heading(outlined: true)[Tabellenverzeichnis]],
+        title: [#heading(outlined: true)[#l.tables]],
         target: figure.where(kind: table),
       )
     }
