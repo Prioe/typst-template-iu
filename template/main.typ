@@ -1,4 +1,4 @@
-#import "@local/iu:0.1.0": iu-figure, iu-paper
+#import "@local/iu:0.1.0": iu-cite, iu-figure, iu-paper
 
 #show: iu-paper.with(
   title: [Ein Satzsystem zur Entwirrung des wissenschaftlichen
@@ -115,7 +115,10 @@ sich im Zentrum des Sonnensystems befindet.
   ),
   caption: [Die Planeten des Sonnensystems und ihre durchschnittliche Entfernung
     zur Sonne],
-  source: [Eigene Darstellung in Anlehnung an @netwok2020.],
+  source: [Eigene Darstellung in Anlehnung an #iu-cite(
+      <netwok2020>,
+      supplement: [S. 8],
+    ).],
 ) <tab:planets>
 
 In @tab:planets sehen Sie die Planeten des Sonnensystems und ihre

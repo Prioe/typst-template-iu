@@ -56,6 +56,23 @@ arguments:
 The function also accepts a single, positional argument for the body of the
 paper.
 
+### Citations
+
+`apa-iu.csl` (English) and `apa-iu-de.csl` (German, picked by `lang`) are the
+upstream CSL APA 7 style adapted to the IU Zitierleitfaden (Stand 01.10.2026):
+full dates for web sources, no retrieval dates, only the current year for
+translated works, "n.d.", "Ed."/"Hrsg.", no "[Archival collection]", and in
+German no comma before "&". Narrative citations
+(`#cite(<key>, form: "prose")`) use "and"/"und".
+
+- Always write the locator with its label: `@key[p. 5]` or `@key[S. 5]`.
+- In figure source lines use `iu-cite`, which drops the parentheses:
+  `source: [Eigene Darstellung in Anlehnung an #iu-cite(<key>, supplement: [S. 8]).]`
+- Known limits from Typst's citation engine: a book chapter exported as
+  `@incollection` works, but `@software`, `@standard` and `origdate` are not
+  understood (use `@report` with the standard number, or a small Hayagriva
+  YAML file for software and translations).
+
 Use `iu-figure(body, caption: [...], source: [...])` for figures, code listings
 and tables. It puts "Abb. 1"/"Tab. 1" and the caption above and "Quelle: ..." in
 10 pt below. Figures and code listings share one counter; lists of figures and

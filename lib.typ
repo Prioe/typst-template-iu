@@ -134,7 +134,16 @@
   set outline.entry(fill: repeat([.], gap: 0.25em))
   show outline: set par(justify: false) // iu-requirement: lists left-aligned
 
-  set std.bibliography(title: l.bibliography, style: "/apa-iu.csl")
+  // iu-requirement: Zitierleitfaden 2026; German differs in "&" punctuation
+  set std.bibliography(
+    title: l.bibliography,
+    style: if lang == "de" { "/apa-iu-de.csl" } else { "/apa-iu.csl" },
+  )
+  // iu-requirement: "und"/"and" in narrative citations (hayagriva#188)
+  show cite.where(form: "prose"): it => {
+    show " & ": if lang == "de" { " und " } else { " and " }
+    it
+  }
   // iu-requirement: 1.27cm hanging indent. Typst 0.15 ignores this and uses
   // 1.5em; fixed upstream in typst/typst#8712 (after 0.15.1).
   show std.bibliography: set par(hanging-indent: 1.27cm)
@@ -280,4 +289,13 @@
     kind: kind,
     caption: caption,
   )
+}
+
+// A citation without the outer parentheses, for source lines and "zitiert
+// nach": "Klein et al., 2020, S. 8". Keeps a/b suffixes and the locator,
+// unlike cite forms "author"/"year". Strips a trailing ")" of the citation, so
+// avoid it for authors whose name ends in ")".
+#let iu-cite(key, ..args) = {
+  show regex("^\(|\)$"): none
+  cite(key, ..args)
 }
