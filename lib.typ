@@ -10,6 +10,9 @@
   tutor: "TBD",
   date: datetime.today(),
   logo: image("iu-logo.png"),
+  // Arial or a comparable sans-serif font. Liberation Sans has Arial's
+  // metrics; Typst still warns when Arial itself is missing.
+  font: ("Arial", "Liberation Sans"),
   // The result of a call to the `bibliography` function or `none`.
   bibliography: none,
   body,
@@ -17,19 +20,20 @@
   set document(title: title, author: author)
   set text(lang: "de")
 
-  let main-font = "Arial" // Alternative: "Liberation Sans"
   let body-size = 11pt // iu-requirement: 11pt
-  let heading-size = 12pt // iu-requirement: 12pt
-  // https://practicaltypography.com/line-spacing.html -> 1.5 line spacing -> 175%
-  let leading = 0.75em // iu-requirement: 1.5 line spacing
-  let spacing = leading + 6pt // iu-requirement: 6pt spacing between paragraphs
-
-  let text-color = black
+  // iu-requirement: 1.5 line spacing as Word sets it: 1.5 x Arial's line
+  // height of 1.15em, i.e. 1em of text plus 0.725em leading
+  let leading = 0.725em
+  // Word adds a paragraph's space after to the next one's space before;
+  // `gap` turns such Word spacing into Typst block spacing.
+  let gap(word-spacing) = leading + word-spacing
+  let spacing = gap(6pt) // iu-requirement: 6pt after each paragraph
 
   set text(
-    font: main-font,
+    font: font,
     size: body-size,
-    fill: text-color,
+    fill: black, // iu-requirement: single-color black
+    hyphenate: true, // iu-requirement: hyphenation
     // Emulate Word's line spacing: https://github.com/typst/typst/issues/4224#issuecomment-2755913480
     top-edge: 1em,
     bottom-edge: 0em,
@@ -50,20 +54,31 @@
     number-align: center,
   )
 
+  // iu-requirement: left-aligned, bold; 16/14/11pt; 12pt before, 12pt (level 1)
+  // or 6pt (levels 2 and 3) after
   set heading(numbering: "1.1")
-  show heading: it => {
-    set text(
-      font: main-font,
-      size: heading-size,
-      weight: "bold",
-    )
-    show: block.with(above: spacing, below: spacing, sticky: true)
-    it
-  }
+  show heading: set text(weight: "bold")
+  show heading: set block(sticky: true)
+  show heading.where(level: 1): set text(size: 16pt)
+  show heading.where(level: 1): set block(
+    above: gap(6pt + 12pt),
+    below: gap(12pt),
+  )
+  show heading.where(level: 2): set text(size: 14pt)
+  show heading.where(level: 2): set block(
+    above: gap(6pt + 12pt),
+    below: gap(6pt),
+  )
+  show heading.where(level: 3): set text(size: 11pt)
+  show heading.where(level: 3): set block(
+    above: gap(6pt + 12pt),
+    below: gap(6pt),
+  )
 
-  // Figure and table captions (German abbreviations)
+  // iu-requirement: "Abb. 1 Titel" above the figure, left-aligned; source below
   set figure(numbering: "1")
-  set figure.caption(position: top, separator: [ ])
+  set figure.caption(position: top, separator: h(0.75em))
+  show figure.caption: set align(left)
 
   show figure.where(kind: image): set figure(supplement: [Abb.], gap: leading)
   show figure.where(kind: raw): set figure(supplement: [Abb.], gap: leading)
@@ -93,8 +108,12 @@
 
   set outline(indent: auto)
   set outline.entry(fill: repeat([.], gap: 0.25em))
+  show outline: set par(justify: false) // iu-requirement: lists left-aligned
 
   set std.bibliography(title: [Literaturverzeichnis], style: "/apa-iu.csl")
+  // iu-requirement: 1.27cm hanging indent. Typst 0.15 ignores this and uses
+  // 1.5em; fixed upstream in typst/typst#8712 (after 0.15.1).
+  show std.bibliography: set par(hanging-indent: 1.27cm)
 
   // Title page with Roman numbering
   counter(page).update(1)
@@ -112,9 +131,11 @@
   )
 
   pagebreak()
-  outline(
-    title: [Inhaltsverzeichnis],
-  )
+  {
+    // iu-requirement: only level 1 bold in the table of contents
+    show outline.entry.where(level: 1): set text(weight: "bold")
+    outline(title: [Inhaltsverzeichnis])
+  }
 
   // „Ein Tabellenverzeichnis muss ab drei Tabellen und ein Abbildungsverzeichnis ab drei Abbildungen aufgeführt werden“
   context {
@@ -155,16 +176,14 @@
   source-caption: none,
 ) = {
   figure(
-    {
-      body
+    // full width, so caption and source line start at the margin
+    block(width: 100%, {
+      align(center, body)
       if source-caption != none {
-        v(-0.75em)
-        align(
-          center,
-          source-caption,
-        )
+        // iu-requirement: source below the figure, 10pt
+        align(left, text(size: 10pt, source-caption))
       }
-    },
+    }),
     kind: "iu-figure",
     caption: caption,
   )
