@@ -7,6 +7,11 @@
     program: "Studiengang",
     student-id: "Matrikelnummer",
     supervisor: "Betreuende Person",
+    // Sample exposé, thesis handbook, Anhang D
+    expose: "Exposé",
+    name: "Name",
+    working-title: "Vorläufiger Titel",
+    reading-list: "Vorläufige Leseliste",
     tutor: "Betreuende Person/ Tutor:in",
     date: "Abgabedatum",
     confidentiality: "Sperrvermerk",
@@ -52,6 +57,11 @@
     program: "Study programme",
     student-id: "Matriculation Number",
     supervisor: "Supervisor",
+    // Sample exposé, thesis handbook, Anhang D
+    expose: "Exposé",
+    name: "Name",
+    working-title: "Working Title",
+    reading-list: "Preliminary Reading List",
     tutor: "Supervisor/ Tutor",
     date: "Submission date",
     confidentiality: "Confidentiality Notice",

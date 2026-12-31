@@ -56,6 +56,19 @@ arguments:
 The function also accepts a single, positional argument for the body of the
 paper.
 
+### Exposé
+
+`iu-expose` sets an exposé in the form of the sample in the Thesis-Handbuch
+(Anhang D): your details, the working title, your sections and a preliminary
+reading list, without title page and table of contents. Typography and citations
+are the same as in `iu-paper`.
+
+It takes `title`, `author`, `student-id` and `program`, which are required, and
+`tutor` (defaults to "N.N."), `university`, `date` (shown as month and year),
+`lang`, `font` and `bibliography`. The handbook asks for research questions,
+problem and objective, a short theoretical foundation, methodology and planned
+structure; write them as level-1 headings. See `template/expose.typ`.
+
 ### Citations
 
 `apa-iu.csl` (English) and `apa-iu-de.csl` (German, picked by `lang`) are the
