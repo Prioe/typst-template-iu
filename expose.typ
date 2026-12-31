@@ -60,5 +60,8 @@
 
   body
 
-  bibliography
+  if bibliography != none {
+    pagebreak(weak: true)
+    bibliography
+  }
 }
